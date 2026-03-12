@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Entrepreneur – Manik Wani</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #b8860b; --gold-light: #d4a843; --gold-dark: #8b6508;
+  --white: #ffffff; --off-white: #faf9f7;
+  --text-dark: #1a1a1a; --text-mid: #555; --text-light: #888;
+  --border: #e8e0d0; --nav-h: 72px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Jost', sans-serif; background: var(--white); color: var(--text-dark); }
+img { display: block; width: 100%; object-fit: cover; }
+a { text-decoration: none; color: inherit; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  height: var(--nav-h);
+  background: rgba(255,255,255,.97); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 40px;
+}
+.nav-logo { display: flex; align-items: center; gap: 12px; font-family: 'Cormorant Garamond', serif; }
+.nav-monogram {
+  width: 44px; height: 44px; border: 2px solid var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; font-weight: 700; color: var(--gold);
+}
+.nav-name { font-size: 20px; font-weight: 600; letter-spacing: 2px; color: var(--gold); text-transform: uppercase; line-height: 1.1; }
+.nav-name span { display: block; font-size: 10px; letter-spacing: 4px; font-weight: 400; color: var(--text-light); }
+.back-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--gold); padding: 10px 24px; border: 1px solid var(--gold);
+  transition: all .25s;
+}
+.back-btn:hover { background: var(--gold); color: #fff; }
+
+/* HERO */
+.page-hero {
+  margin-top: var(--nav-h);
+  height: 80vh; min-height: 500px;
+  position: relative; overflow: hidden;
+}
+.page-hero img { width: 100%; height: 100%; filter: brightness(.55); }
+.page-hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,.75) 0%, rgba(0,0,0,.1) 60%, transparent 100%);
+}
+.page-hero-caption {
+  position: absolute; bottom: 70px; left: 80px;
+  color: #fff;
+}
+.page-hero-caption .tag {
+  display: inline-block; background: var(--gold);
+  font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+  padding: 5px 16px; margin-bottom: 16px;
+}
+.page-hero-caption h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(42px, 7vw, 88px);
+  font-weight: 700; line-height: 1; letter-spacing: 3px;
+  text-transform: uppercase;
+}
+.page-hero-caption .sub {
+  margin-top: 12px; font-size: 14px; letter-spacing: 3px;
+  color: var(--gold-light); text-transform: uppercase;
+}
+
+/* CONTENT */
+.page-content { max-width: 900px; margin: 0 auto; padding: 90px 40px; }
+.page-content p { font-size: 17px; line-height: 1.9; color: var(--text-mid); margin-bottom: 28px; }
+
+.quote-block {
+  margin: 56px 0; padding: 40px 50px;
+  border-left: 4px solid var(--gold);
+  background: var(--off-white);
+}
+.quote-block .q {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(22px, 3vw, 32px);
+  font-style: italic; color: var(--text-dark); line-height: 1.5;
+}
+.quote-block .attr { margin-top: 16px; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); }
+
+.values-row {
+  display: flex; flex-wrap: wrap; gap: 12px; margin-top: 50px;
+  padding-top: 40px; border-top: 1px solid var(--border);
+}
+.value-chip {
+  padding: 10px 24px;
+  border: 1px solid var(--gold); color: var(--gold);
+  font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase;
+}
+
+footer {
+  background: var(--text-dark); color: rgba(255,255,255,.5);
+  text-align: center; padding: 28px;
+  font-size: 13px; letter-spacing: 1px;
+}
+footer span { color: var(--gold); }
+
+/* Back navigation strip */
+.back-strip {
+  background: var(--off-white); border-bottom: 1px solid var(--border);
+  padding: 16px 80px; display: flex; align-items: center; justify-content: space-between;
+}
+.back-strip .breadcrumb {
+  font-size: 12px; letter-spacing: 1.5px; color: var(--text-light);
+  text-transform: uppercase;
+}
+.back-strip .breadcrumb a { color: var(--gold); }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">
+    <div class="nav-monogram">MW</div>
+    <div class="nav-name">
+      Manik Wani
+      <span>Entrepreneur &amp; Visionary</span>
+    </div>
+  </a>
+  <a href="index.html" class="back-btn">← Back to Home</a>
+</nav>
+
+<!-- Hero -->
+<div class="page-hero">
+  <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=1400&q=80" alt="The Entrepreneur" />
+  <div class="page-hero-overlay"></div>
+  <div class="page-hero-caption">
+    <div class="tag">About Manik Wani</div>
+    <h1>The Entrepreneur</h1>
+    <div class="sub">Building Empires from Vision</div>
+  </div>
+</div>
+
+<!-- Breadcrumb -->
+<div class="back-strip">
+  <div class="breadcrumb"><a href="index.html">Home</a> &nbsp;/&nbsp; About &nbsp;/&nbsp; The Entrepreneur</div>
+  <a href="index.html" class="back-btn" style="padding:8px 20px; font-size:10px;">← Back</a>
+</div>
+
+<!-- Content -->
+<div class="page-content">
+  <p>Manik Wani is, at his core, a builder. From the earliest days of his career, he demonstrated an uncommon ability to identify opportunity in spaces others overlooked — and the courage to act on those instincts decisively.</p>
+  <p>His entrepreneurial journey began with a single-minded belief: that the right combination of hard work, vision, and integrity could transform even the most competitive industries. One by one, he built ventures across paper cup manufacturing, construction, and plastic products — each a testament to his business acumen.</p>
+  <p>Today, his enterprises employ hundreds of people and serve thousands of clients across the region. But for Manik, entrepreneurship is never just about business — it is about creating systems and structures that add genuine value to society.</p>
+  <p>He believes that true entrepreneurs are not defined by the size of their businesses, but by the depth of the problem they solve. Every venture he has launched has been guided by this principle: solve a real problem, serve real people, and build something that lasts.</p>
+
+  <div class="quote-block">
+    <div class="q">"An entrepreneur sees what others cannot, and builds what others will not."</div>
+    <div class="attr">— Manik Wani</div>
+  </div>
+
+  <div class="values-row">
+    <div class="value-chip">Opportunity-Seeker</div>
+    <div class="value-chip">Risk-Taker</div>
+    <div class="value-chip">Value Creator</div>
+    <div class="value-chip">Systems Builder</div>
+  </div>
+</div>
+
+<footer>
+  <p>&copy; 2025 <span>Manik Wani</span>. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

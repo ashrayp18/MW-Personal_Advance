@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manik Wani – Entrepreneur &amp; Visionary</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* === VARIABLES === */
+:root {
+  --gold:#b8860b; --gold-l:#d4a843; --gold-d:#8b6508;
+  --white:#ffffff; --offwhite:#faf9f7;
+  --dark:#1a1a1a; --mid:#555; --light:#888;
+  --border:#e8e0d0; --navh:72px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Jost',sans-serif;background:#fff;color:var(--dark);overflow-x:hidden}
+img{display:block;width:100%;object-fit:cover}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+
+/* === ANIMATIONS === */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.au{animation:fadeUp .8s ease both}
+.au1{animation-delay:.1s}.au2{animation-delay:.2s}.au3{animation-delay:.3s}.au4{animation-delay:.4s}
+
+/* === NAVBAR === */
+#navbar{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  height:var(--navh);background:rgba(255,255,255,.97);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;padding:0 40px;
+  box-shadow:0 2px 20px rgba(0,0,0,.06);
+}
+.nav-logo{display:flex;align-items:center;gap:12px;font-family:'Cormorant Garamond',serif}
+.nav-mono{
+  width:44px;height:44px;border:2px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;font-weight:700;color:var(--gold);letter-spacing:1px;
+}
+.nav-name{font-size:20px;font-weight:600;letter-spacing:2px;color:var(--gold);text-transform:uppercase;line-height:1.1}
+.nav-name span{display:block;font-size:10px;letter-spacing:4px;font-weight:400;color:var(--light)}
+.nav-links{display:flex;gap:36px}
+.nav-links a{
+  font-size:12px;letter-spacing:2.5px;font-weight:500;text-transform:uppercase;
+  color:var(--dark);transition:color .25s;position:relative;padding-bottom:2px;
+}
+.nav-links a:hover,.nav-links a.active{color:var(--gold)}
+.nav-links a.active::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:1.5px;background:var(--gold)}
+.nav-burger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+.nav-burger span{display:block;width:24px;height:2px;background:var(--gold);transition:.3s}
+
+/* === MOBILE NAV OVERLAY === */
+#mobileNav{
+  display:none;position:fixed;inset:0;z-index:999;
+  background:rgba(255,255,255,.98);flex-direction:column;
+  align-items:center;justify-content:center;gap:32px;
+}
+#mobileNav.open{display:flex}
+#mobileNav a{font-size:22px;letter-spacing:3px;text-transform:uppercase;font-family:'Cormorant Garamond',serif}
+#mobileNav a:hover{color:var(--gold)}
+.mn-close{position:absolute;top:20px;right:24px;font-size:28px;cursor:pointer;color:var(--gold)}
+
+/* === HERO SLIDER === */
+#hero{
+  margin-top:var(--navh);height:calc(100vh - var(--navh));
+  min-height:560px;position:relative;overflow:hidden;background:#111;
+}
+.slide{position:absolute;inset:0;display:flex;opacity:0;transition:opacity .9s ease;pointer-events:none}
+.slide.active{opacity:1;pointer-events:all}
+.slide-main{flex:0 0 68%;position:relative;overflow:hidden}
+.slide-main img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}
+.slide.active .slide-main img{transform:scale(1.04)}
+.slide-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.15) 60%,transparent 100%)}
+.slide-caption{position:absolute;bottom:60px;left:50px;color:#fff}
+.biz-tag{display:inline-block;background:var(--gold);font-size:10px;letter-spacing:3px;text-transform:uppercase;padding:4px 14px;margin-bottom:14px}
+.slide-caption h2{font-family:'Cormorant Garamond',serif;font-size:clamp(26px,4vw,52px);font-weight:300;line-height:1.2;max-width:520px}
+.slide-caption h2 strong{font-weight:700;color:var(--gold-l)}
+.slide-collage{flex:0 0 32%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:3px;clip-path:polygon(8% 0%,100% 0%,100% 100%,0% 100%)}
+.slide-collage .cimg{overflow:hidden}
+.slide-collage .cimg img{width:100%;height:100%;object-fit:cover;transition:transform 1s ease}
+.slide.active .slide-collage .cimg img{transform:scale(1.06)}
+.slide-arrows{position:absolute;bottom:30px;left:50px;z-index:10;display:flex;gap:10px}
+.slide-arrows button{
+  width:42px;height:42px;border:1.5px solid rgba(255,255,255,.6);
+  background:transparent;color:#fff;cursor:pointer;font-size:18px;transition:all .25s;
+}
+.slide-arrows button:hover{background:var(--gold);border-color:var(--gold)}
+.slide-dots{position:absolute;bottom:44px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:10}
+.dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.4);cursor:pointer;transition:all .3s;border:none}
+.dot.active{background:var(--gold);width:24px;border-radius:4px}
+
+/* === SOCIAL SIDEBAR === */
+.social-bar{
+  position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:200;
+  display:flex;flex-direction:column;align-items:center;
+  background:rgba(255,255,255,.95);border:1px solid var(--border);
+  border-right:none;padding:10px 0;border-radius:6px 0 0 6px;
+  box-shadow:-2px 0 16px rgba(0,0,0,.07);
+}
+.social-bar a{width:38px;height:38px;display:flex;align-items:center;justify-content:center;color:var(--mid);transition:color .2s}
+.social-bar a:hover{color:var(--gold)}
+.social-bar svg{width:16px;height:16px;fill:currentColor}
+
+/* === SHARED SECTION STYLES === */
+section{padding:90px 60px}
+.slabel{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.stitle{font-family:'Cormorant Garamond',serif;font-size:clamp(32px,4vw,54px);font-weight:300;line-height:1.15;color:var(--dark)}
+.stitle strong{font-weight:700}
+.goldbar{width:50px;height:2px;background:var(--gold);margin:20px 0 30px}
+
+/* === ABOUT === */
+#about{background:var(--offwhite)}
+.about-wrap{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.photo-box{position:relative}
+.photo-inner{
+  width:100%;aspect-ratio:3/4;
+  background:linear-gradient(135deg,#e8e0d0,#d4c5a9);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.photo-frame{position:absolute;bottom:-20px;right:-20px;width:80%;height:80%;border:2px solid var(--gold);z-index:-1}
+.photo-badge{
+  position:absolute;top:20px;left:-20px;
+  background:var(--gold);color:#fff;
+  padding:10px 20px;font-size:11px;letter-spacing:2px;text-transform:uppercase;
+}
+.about-text p{font-size:16px;line-height:1.85;color:var(--mid);margin-bottom:20px}
+.sig-wrap{margin-top:36px;padding-top:32px;border-top:1px solid var(--border)}
+.sig-line{width:40px;height:1.5px;background:var(--gold);margin-bottom:18px}
+.sig-q{font-family:'Cormorant Garamond',serif;font-size:18px;font-style:italic;line-height:1.7;color:var(--mid);margin-bottom:12px}
+.sig-by{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:500}
+
+/* === IDENTITY GRID === */
+#identity{background:var(--white);padding:90px 60px}
+.id-intro{max-width:1200px;margin:0 auto 50px;text-align:center}
+.id-intro .goldbar{margin:20px auto 0}
+.id-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.id-card{position:relative;overflow:hidden;aspect-ratio:16/10;cursor:pointer;display:block}
+.id-card img{width:100%;height:100%;object-fit:cover;transition:transform .7s ease,filter .7s ease;filter:brightness(.72)}
+.id-card:hover img{transform:scale(1.06);filter:brightness(.48)}
+.id-card::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.75) 0%,rgba(0,0,0,.08) 55%,transparent 100%);pointer-events:none}
+.id-body{position:absolute;bottom:0;left:0;right:0;z-index:2;padding:32px 40px;display:flex;flex-direction:column;align-items:flex-start}
+.id-role{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--gold-l);margin-bottom:8px}
+.id-title{font-family:'Cormorant Garamond',serif;font-size:clamp(20px,2.8vw,36px);font-weight:700;color:#fff;letter-spacing:2px;text-transform:uppercase;line-height:1.1;margin-bottom:20px}
+.id-btn{
+  display:inline-block;background:var(--gold);color:#fff;
+  font-size:11px;letter-spacing:2.5px;text-transform:uppercase;
+  padding:10px 28px;font-family:'Jost',sans-serif;font-weight:500;
+  border:none;cursor:pointer;
+  opacity:0;transform:translateY(8px);
+  transition:opacity .35s,transform .35s,background .25s;
+}
+.id-card:hover .id-btn{transform:translateY(0);opacity:1}
+.id-btn:hover{background:var(--gold-d)}
+
+/* === BUSINESS ENTERPRISES LOGO MARQUEE === */
+#enterprises{background:var(--offwhite);padding:90px 0}
+.ent-top{max-width:1200px;margin:0 auto 20px;padding:0 60px;text-align:center}
+.ent-intro{font-size:16px;line-height:1.85;color:var(--mid);max-width:820px;margin:0 auto}
+.marquee-section{margin-top:60px;position:relative;overflow:hidden}
+/* fade edges */
+.marquee-section::before,.marquee-section::after{
+  content:'';position:absolute;top:0;bottom:0;width:160px;z-index:2;pointer-events:none;
+}
+.marquee-section::before{left:0;background:linear-gradient(to right,var(--offwhite),transparent)}
+.marquee-section::after{right:0;background:linear-gradient(to left,var(--offwhite),transparent)}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.marquee-track{
+  display:flex;align-items:center;gap:0;
+  width:max-content;
+  animation:marquee 28s linear infinite;
+}
+.marquee-track:hover{animation-play-state:paused}
+.logo-item{
+  display:flex;align-items:center;justify-content:center;
+  width:200px;height:100px;flex-shrink:0;
+  padding:0 30px;
+  border-right:1px solid var(--border);
+}
+.logo-box{
+  width:100%;height:60px;
+  display:flex;align-items:center;justify-content:center;
+  filter:grayscale(1);opacity:.55;
+  transition:filter .35s,opacity .35s;
+}
+.logo-item:hover .logo-box{filter:grayscale(0);opacity:1}
+.logo-box img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+/* Text-based placeholder logos */
+.logo-text{
+  font-family:'Cormorant Garamond',serif;
+  font-size:17px;font-weight:700;letter-spacing:1.5px;
+  color:var(--dark);text-align:center;line-height:1.2;
+  text-transform:uppercase;
+}
+.logo-text small{display:block;font-size:9px;letter-spacing:3px;font-weight:400;margin-top:3px;color:var(--mid)}
+
+/* === TESTIMONIALS === */
+#testimonials{background:var(--dark);color:#fff;position:relative;overflow:hidden}
+.testi-wrap{max-width:1100px;margin:0 auto;position:relative}
+.testi-wrap .stitle{color:#fff}
+.testi-slider{overflow:hidden;margin-top:50px}
+.testi-track{display:flex;transition:transform .6s ease}
+.testi-item{min-width:100%;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.testi-q{font-family:'Cormorant Garamond',serif;font-size:clamp(20px,2.5vw,30px);font-style:italic;line-height:1.55;color:#eee}
+.testi-q::before{content:'\201C';font-size:80px;color:var(--gold);line-height:0;vertical-align:-30px;margin-right:4px}
+.testi-name{font-weight:600;font-size:16px;letter-spacing:1px;margin-top:24px}
+.testi-role{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--gold-l);margin-top:4px}
+.testi-photo{
+  width:100%;aspect-ratio:1;max-width:320px;margin:auto;
+  background:linear-gradient(135deg,#2a2a2a,#1a1a1a);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cormorant Garamond',serif;font-size:60px;color:var(--gold);
+  border:1px solid var(--gold-d);overflow:hidden;
+}
+.testi-nav{display:flex;gap:10px;margin-top:40px}
+.testi-nav button{
+  padding:10px 28px;border:1px solid rgba(255,255,255,.3);
+  background:transparent;color:#fff;cursor:pointer;
+  font-size:12px;letter-spacing:2px;text-transform:uppercase;transition:all .25s;
+}
+.testi-nav button:hover{background:var(--gold);border-color:var(--gold)}
+
+/* === MEDIA === */
+#media{background:var(--offwhite)}
+.media-wrap{max-width:1200px;margin:0 auto}
+.media-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:40px}
+.media-item{aspect-ratio:1;overflow:hidden;position:relative;cursor:pointer;background:#ddd}
+.media-item img{transition:transform .5s}
+.media-item:hover img{transform:scale(1.1)}
+.media-ovl{position:absolute;inset:0;background:rgba(184,134,11,.8);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .3s;font-size:28px;color:#fff}
+.media-item:hover .media-ovl{opacity:1}
+
+/* === CONTACT === */
+#contact{background:var(--white)}
+.contact-wrap{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px}
+.contact-form input,.contact-form textarea{
+  width:100%;padding:14px 18px;border:1px solid var(--border);
+  background:var(--offwhite);font-family:'Jost',sans-serif;
+  font-size:14px;color:var(--dark);outline:none;margin-bottom:16px;transition:border-color .2s;
+}
+.contact-form input:focus,.contact-form textarea:focus{border-color:var(--gold)}
+.contact-form textarea{height:140px;resize:vertical}
+.btn-gold{
+  display:inline-block;padding:14px 40px;background:var(--gold);color:#fff;
+  font-size:11px;letter-spacing:3px;text-transform:uppercase;
+  font-family:'Jost',sans-serif;cursor:pointer;border:none;transition:background .25s;
+}
+.btn-gold:hover{background:var(--gold-d)}
+.ci-item{display:flex;gap:16px;align-items:flex-start;margin-bottom:28px}
+.ci-icon{width:40px;height:40px;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ci-icon svg{width:16px;height:16px;stroke:var(--gold);fill:none;stroke-width:1.5}
+.ci-text h4{font-size:13px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px}
+.ci-text p{font-size:14px;color:var(--mid);line-height:1.6}
+
+/* === FOOTER === */
+footer{background:var(--dark);color:rgba(255,255,255,.55);text-align:center;padding:30px;font-size:13px;letter-spacing:1px}
+footer span{color:var(--gold)}
+
+/* === RESPONSIVE === */
+@media(max-width:900px){
+  section{padding:60px 24px}
+  #identity{padding:60px 24px}
+  .about-wrap,.contact-wrap{grid-template-columns:1fr;gap:40px}
+  .logo-item{width:150px;height:80px}
+  .media-grid{grid-template-columns:repeat(2,1fr)}
+  .testi-item{grid-template-columns:1fr}
+  .testi-photo{display:none}
+  .slide-collage{display:none}
+  .slide-main{flex:0 0 100%}
+  .nav-links{display:none}
+  .nav-burger{display:flex}
+  .id-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ====== NAVBAR ====== -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <div class="nav-mono">MW</div>
+    <div class="nav-name">Manik Wani<span>Entrepreneur &amp; Visionary</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#" class="active">Home</a></li>
+    <li><a href="#about">About Him</a></li>
+    <li><a href="#identity">His Identity</a></li>
+    <li><a href="#enterprises">Business Enterprises</a></li>
+    <li><a href="#testimonials">Testimonials</a></li>
+    <li><a href="#media">Media</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-burger" onclick="openMobileNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- Mobile Nav -->
+<div id="mobileNav">
+  <span class="mn-close" onclick="closeMobileNav()">&#10005;</span>
+  <a href="#" onclick="closeMobileNav()">Home</a>
+  <a href="#about" onclick="closeMobileNav()">About Him</a>
+  <a href="#identity" onclick="closeMobileNav()">His Identity</a>
+  <a href="#enterprises" onclick="closeMobileNav()">Business Enterprises</a>
+  <a href="#testimonials" onclick="closeMobileNav()">Testimonials</a>
+  <a href="#media" onclick="closeMobileNav()">Media</a>
+  <a href="#contact" onclick="closeMobileNav()">Contact</a>
+</div>
+
+<!-- ====== HERO SLIDER ====== -->
+<section id="hero">
+
+  <!-- Slide 1: Paper Cup -->
+  <div class="slide active">
+    <div class="slide-main">
+      <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=1200&q=80" alt="Paper Cup">
+      <div class="slide-overlay"></div>
+      <div class="slide-caption">
+        <div class="biz-tag">Business Venture</div>
+        <h2>Crafting <strong>Paper Cup</strong><br>Excellence, One Cup at a Time.</h2>
+      </div>
+    </div>
+    <div class="slide-collage">
+      <div class="cimg"><img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=600&q=80" alt=""></div>
+      <div class="cimg"><img src="https://images.unsplash.com/photo-1612528443702-f6741f70a049?w=600&q=80" alt=""></div>
+      <div class="cimg"><img src="https://images.unsplash.com/photo-1598209494655-b8e4c0e64b23?w=600&q=80" alt=""></div>
+      <div class="cimg"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80" alt=""></div>
+    </div>
+  </div>
+
+  <!-- Slide 2: Construction -->
+  <div class="slide">
+    <div class="slide-main">
+      <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1200&q=80" alt="Construction">
+      <div class="slide-overlay"></div>
+      <div class="slide-caption">
+        <div class="biz-tag">Business Venture</div>
+        <h2>Building Tomorrow's<br><strong>Infrastructure</strong> with Precision.</h2>
+      </div>
+    </div>
+    <div class="slide-collage">
+      <div class="cimg"><img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=600&q=80" alt=""></div>
+      <div class="cimg"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&q=80" alt=""></div>
+      <div class="cimg"><img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=600&q=80" alt=""></div>
+      <div class="cimg"><img src="https://images.unsplash.com/photo-1590844947574-09b71fada243?w=600&q=80" alt=""></div>
+    </div>
+  </div>
+
+  <!-- Slide 3: Plastic Products -->
+  <div class="slide">
+    <div class="slide-main">
+      <img src="https://images.unsplash.com/photo-1611284446314-60a58ac0deb9?w=1200&q=80" alt="Plastic Products">
+      <div class="slide-overlay"></div>
+      <div class="slide-caption">
+        <div class="biz-tag">Business Venture</div>
+        <h2>Innovative <strong>Plastic Products</strong><br>Shaping Modern Living.</h2>
+      </div>
+    </div>
+    <div class="slide-collage">
+      <div class="cimg"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt=""></div>
+      <div class="cimg"><img src="https://images.unsplash.com/photo-1581093803997-f798bc3c5571?w=600&q=80" alt=""></div>
+      <div class="cimg"><img src="https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=600&q=80" alt=""></div>
+      <div class="cimg"><img src="https://images.unsplash.com/photo-1563861826100-9cb868fdbe1c?w=600&q=80" alt=""></div>
+    </div>
+  </div>
+
+  <!-- Controls -->
+  <div class="slide-arrows">
+    <button onclick="prevSlide()">&#8592;</button>
+    <button onclick="nextSlide()">&#8594;</button>
+  </div>
+  <div class="slide-dots" id="dots">
+    <button class="dot active" onclick="goSlide(0)"></button>
+    <button class="dot" onclick="goSlide(1)"></button>
+    <button class="dot" onclick="goSlide(2)"></button>
+  </div>
+</section>
+
+<!-- Social Sidebar -->
+<div class="social-bar">
+  <a href="#" title="Facebook"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+  <a href="#" title="LinkedIn"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+  <a href="#" title="Instagram"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+  <a href="#" title="YouTube"><svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75,15.02 15.5,12 9.75,8.98 9.75,15.02" fill="white" stroke="none"/></svg></a>
+</div>
+
+<!-- ====== ABOUT ====== -->
+<section id="about">
+  <div class="about-wrap">
+    <div class="photo-box au au1">
+      <div class="photo-inner">
+        <!-- REPLACE THIS with: <img src="manik-photo.jpg" alt="Manik Wani" style="width:100%;height:100%;object-fit:cover"> --><img src="manik-wani.png" alt="Manik Wani" style="width:100%;height:100%;object-fit:cover">      </div>
+      <div class="photo-frame"></div>
+      <div class="photo-badge">Entrepreneur</div>
+    </div>
+    <div class="au au2">
+      <div class="slabel">About Him</div>
+      <h2 class="stitle">The Man Behind<br><strong>Multiple Ventures</strong></h2>
+      <div class="goldbar"></div>
+      <p>Mr. Manik Wani is a visionary entrepreneur with a passion for building businesses that make a lasting impact. With years of experience across diverse industries, he has transformed ideas into thriving enterprises that serve communities and create real value.</p>
+      <p>His journey from humble beginnings to leading multiple successful ventures is a testament to relentless drive, strategic thinking, and an unwavering commitment to excellence. Today, his businesses span paper cup manufacturing, construction, and plastic products — each a pillar of quality and innovation.</p>
+      <div class="sig-wrap">
+        <div class="sig-line"></div>
+        <div class="sig-q">"Success is not just about building businesses — it is about building legacies that outlive us."</div>
+        <div class="sig-by">— Manik Wani</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== IDENTITY GRID ====== -->
+<section id="identity">
+  <div class="id-intro au">
+    <div class="slabel">Who He Is</div>
+    <h2 class="stitle">About <strong>Manik Wani</strong></h2>
+    <div class="goldbar"></div>
+  </div>
+  <div class="id-grid">
+
+    <!-- Card 1 -->
+    <!-- Replace img src with Manik's actual photo -->
+    <a href="entrepreneur.html" class="id-card au au1">
+      <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=900&q=80" alt="The Entrepreneur">
+      <div class="id-body">
+        <div class="id-role">His Identity</div>
+        <div class="id-title">The Entrepreneur</div>
+        <span class="id-btn">Read More</span>
+      </div>
+    </a>
+
+    <!-- Card 2 -->
+    <a href="achiever.html" class="id-card au au2">
+      <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=900&q=80" alt="The Achiever">
+      <div class="id-body">
+        <div class="id-role">His Identity</div>
+        <div class="id-title">The Achiever</div>
+        <span class="id-btn">Read More</span>
+      </div>
+    </a>
+
+    <!-- Card 3 -->
+    <a href="visionary.html" class="id-card au au3">
+      <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=900&q=80" alt="The Visionary">
+      <div class="id-body">
+        <div class="id-role">His Identity</div>
+        <div class="id-title">The Visionary</div>
+        <span class="id-btn">Read More</span>
+      </div>
+    </a>
+
+    <!-- Card 4 -->
+    <a href="game-changer.html" class="id-card au au4">
+      <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=900&q=80" alt="The Game Changer">
+      <div class="id-body">
+        <div class="id-role">His Identity</div>
+        <div class="id-title">The Game Changer</div>
+        <span class="id-btn">Read More</span>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- ====== BUSINESS ENTERPRISES ====== -->
+<section id="enterprises">
+  <div class="ent-top au">
+    <div class="slabel">His Portfolio</div>
+    <h2 class="stitle">Business <strong>Enterprises</strong></h2>
+    <div class="goldbar" style="margin:20px auto 30px"></div>
+    <p class="ent-intro">Manik Wani's business journey spans multiple industries — from manufacturing to construction — each venture built on a foundation of trust, quality, and an unshakeable belief that real business is about <strong>building relationships</strong>.</p>
+  </div>
+
+  <!--
+    ════════════════════════════════════════════════════════
+    HOW TO REPLACE LOGOS:
+    1. Put your logo image files in the same folder as index.html
+    2. Find a .logo-item block below
+    3. Replace the <div class="logo-text"> with:
+       <img src="your-logo.png" alt="Company Name">
+    4. The logos duplicate below (needed for infinite scroll) —
+       make the SAME change in BOTH copies (first and second set)
+    ════════════════════════════════════════════════════════
+  -->
+
+  <div class="marquee-section">
+    <div class="marquee-track" id="marqueeTrack">
+
+      <!-- ── FIRST COPY (logos 1–10) ── -->
+      <div class="logo-item">
+        <div class="logo-box"><div class="logo-text">MW<small>Paper Cups</small></div></div>
+      </div>
+      <div class="logo-item">
+        <div class="logo-box"><div class="logo-text">MW<small>Construction</small></div></div>
+      </div>
+      <div class="logo-item">
+        <div class="logo-box"><div class="logo-text">MW<small>Plastics</small></div></div>
+      </div>
+      <div class="logo-item">
+        <div class="logo-box"><div class="logo-text">Tata<small>Consultancy</small></div></div>
+      </div>
+      <div class="logo-item">
+        <div class="logo-box"><div class="logo-text">Infosys<small>Technologies</small></div></div>
+      </div>
+      <div class="logo-item">
+        <div class="logo-box"><div class="logo-text">Reliance<small>Industries</small></div></div>
+      </div>
+      <div class="logo-item">
+        <div class="logo-box"><div class="logo-text">Mahindra<small>Group</small></div></div>
+      </div>
+      <div class="logo-item">
+        <div class="logo-box"><div class="logo-text">Bajaj<small>Enterprises</small></div></div>
+      </div>
+      <div class="logo-item">
+        <div class="logo-box"><div class="logo-text">Godrej<small>Industries</small></div></div>
+      </div>
+      <div class="logo-item">
+        <div class="logo-box"><div class="logo-text">Birla<small>Group</small></div></div>
+      </div>
+
+      <!-- ── SECOND COPY (identical — needed for seamless loop) ── -->
+      <div class="logo-item">
+        <div class="logo-box"><div class="logo-text">MW<small>Paper Cups</small></div></div>
+      </div>
+      <div class="logo-item">
+        <div class="logo-box"><div class="logo-text">MW<small>Construction</small></div></div>
+      </div>
+      <div class="logo-item">
+        <div class="logo-box"><div class="logo-text">MW<small>Plastics</small></div></div>
+      </div>
+      <div class="logo-item">
+        <div class="logo-box"><div class="logo-text">Tata<small>Consultancy</small></div></div>
+      </div>
+      <div class="logo-item">
+        <div class="logo-box"><div class="logo-text">Infosys<small>Technologies</small></div></div>
+      </div>
+      <div class="logo-item">
+        <div class="logo-box"><div class="logo-text">Reliance<small>Industries</small></div></div>
+      </div>
+      <div class="logo-item">
+        <div class="logo-box"><div class="logo-text">Mahindra<small>Group</small></div></div>
+      </div>
+      <div class="logo-item">
+        <div class="logo-box"><div class="logo-text">Bajaj<small>Enterprises</small></div></div>
+      </div>
+      <div class="logo-item">
+        <div class="logo-box"><div class="logo-text">Godrej<small>Industries</small></div></div>
+      </div>
+      <div class="logo-item">
+        <div class="logo-box"><div class="logo-text">Birla<small>Group</small></div></div>
+      </div>
+
+    </div><!-- /marquee-track -->
+  </div><!-- /marquee-section -->
+</section>
+
+<!-- ====== TESTIMONIALS ====== -->
+<section id="testimonials">
+  <div class="testi-wrap">
+    <div class="slabel au">What People Say</div>
+    <h2 class="stitle au">Testimonials</h2>
+    <div class="goldbar au"></div>
+    <div class="testi-slider">
+      <div class="testi-track" id="testiTrack">
+        <div class="testi-item">
+          <div>
+            <div class="testi-q">Manik Wani's paper cup division has been our trusted supplier for three years. The quality is consistently outstanding and the team's reliability is unmatched in the industry.</div>
+            <div class="testi-name">Rajan Mehta</div>
+            <div class="testi-role">Director, Hotel Grand Palace</div>
+          </div>
+          <div class="testi-photo">R</div>
+        </div>
+        <div class="testi-item">
+          <div>
+            <div class="testi-q">Working with his construction team was a seamless experience. They delivered our commercial complex on time and within budget — with exceptional craftsmanship at every step.</div>
+            <div class="testi-name">Priya Sharma</div>
+            <div class="testi-role">CEO, Sharma Real Estate Group</div>
+          </div>
+          <div class="testi-photo">P</div>
+        </div>
+        <div class="testi-item">
+          <div>
+            <div class="testi-q">The plastic products from Mr. Wani's enterprise are of superior quality. We have been sourcing from them for our retail chain and our customers absolutely love them.</div>
+            <div class="testi-name">Anil Deshmukh</div>
+            <div class="testi-role">Owner, Deshmukh Retail Chain</div>
+          </div>
+          <div class="testi-photo">A</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-nav">
+      <button onclick="prevTesti()">&#8592; Prev</button>
+      <button onclick="nextTesti()">Next &#8594;</button>
+    </div>
+  </div>
+</section>
+
+<!-- ====== MEDIA ====== -->
+<section id="media">
+  <div class="media-wrap">
+    <div class="slabel au">In The Spotlight</div>
+    <h2 class="stitle au">Media <strong>Gallery</strong></h2>
+    <div class="goldbar au"></div>
+    <div class="media-grid au">
+      <div class="media-item"><img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=400&q=80" alt="Media"><div class="media-ovl">+</div></div>
+      <div class="media-item"><img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=400&q=80" alt="Media"><div class="media-ovl">+</div></div>
+      <div class="media-item"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80" alt="Media"><div class="media-ovl">+</div></div>
+      <div class="media-item"><img src="https://images.unsplash.com/photo-1612528443702-f6741f70a049?w=400&q=80" alt="Media"><div class="media-ovl">+</div></div>
+      <div class="media-item"><img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=400&q=80" alt="Media"><div class="media-ovl">+</div></div>
+      <div class="media-item"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&q=80" alt="Media"><div class="media-ovl">+</div></div>
+      <div class="media-item"><img src="https://images.unsplash.com/photo-1611284446314-60a58ac0deb9?w=400&q=80" alt="Media"><div class="media-ovl">+</div></div>
+      <div class="media-item"><img src="https://images.unsplash.com/photo-1590844947574-09b71fada243?w=400&q=80" alt="Media"><div class="media-ovl">+</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== CONTACT ====== -->
+<section id="contact">
+  <div class="contact-wrap">
+    <div class="au">
+      <div class="slabel">Get In Touch</div>
+      <h2 class="stitle">Contact <strong>Us</strong></h2>
+      <div class="goldbar"></div>
+      <div class="ci-item">
+        <div class="ci-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <div class="ci-text"><h4>Address</h4><p>Your Business Address Here,<br>City, State – 000000</p></div>
+      </div>
+      <div class="ci-item">
+        <div class="ci-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.18h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l.8-.8a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+        <div class="ci-text"><h4>Phone</h4><p>+91 00000 00000</p></div>
+      </div>
+      <div class="ci-item">
+        <div class="ci-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+        <div class="ci-text"><h4>Email</h4><p>contact@manikwani.com</p></div>
+      </div>
+    </div>
+    <div class="au">
+      <div class="contact-form">
+        <input type="text" placeholder="Your Name">
+        <input type="email" placeholder="Your Email">
+        <input type="text" placeholder="Subject">
+        <textarea placeholder="Your Message"></textarea>
+        <button class="btn-gold">Send Message</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== FOOTER ====== -->
+<footer>
+  <p>&copy; 2025 <span>Manik Wani</span>. All rights reserved. Crafted with excellence.</p>
+</footer>
+
+<!-- ====== JAVASCRIPT ====== -->
+<script>
+// --- HERO SLIDER ---
+var cur = 0;
+var slides = document.querySelectorAll('.slide');
+var dots = document.querySelectorAll('.dot');
+var timer;
+
+function showSlide(n) {
+  slides[cur].classList.remove('active');
+  dots[cur].classList.remove('active');
+  cur = (n + slides.length) % slides.length;
+  slides[cur].classList.add('active');
+  dots[cur].classList.add('active');
+}
+function nextSlide() { showSlide(cur + 1); resetTimer(); }
+function prevSlide() { showSlide(cur - 1); resetTimer(); }
+function goSlide(n)  { showSlide(n); resetTimer(); }
+function resetTimer() { clearInterval(timer); timer = setInterval(function(){ showSlide(cur+1); }, 5000); }
+timer = setInterval(function(){ showSlide(cur+1); }, 5000);
+
+// --- TESTIMONIAL SLIDER ---
+var tc = 0;
+var track = document.getElementById('testiTrack');
+var titems = track ? track.querySelectorAll('.testi-item') : [];
+function showTesti(n) {
+  tc = (n + titems.length) % titems.length;
+  track.style.transform = 'translateX(-' + (tc * 100) + '%)';
+}
+function nextTesti() { showTesti(tc + 1); }
+function prevTesti() { showTesti(tc - 1); }
+
+// --- NAVBAR SCROLL ---
+window.addEventListener('scroll', function() {
+  var nb = document.getElementById('navbar');
+  if(nb) nb.classList.toggle('scrolled', window.scrollY > 20);
+});
+
+// --- MOBILE NAV ---
+function openMobileNav()  { document.getElementById('mobileNav').classList.add('open'); }
+function closeMobileNav() { document.getElementById('mobileNav').classList.remove('open'); }
+</script>
+</body>
+</html>
